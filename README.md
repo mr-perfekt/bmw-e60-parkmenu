@@ -14,8 +14,8 @@ one car so far;** what is tested and what is not is listed under "Status".
 *Version 0.3 in the first car, with a camera on a `TRSVC`, BMW's camera unit of the E70.
 The guide lines and the yellow obstacle box are part of the camera unit's picture, the
 CIC does not draw them. With this unit the picture goes black after about five seconds,
-see "A camera". The camera is not mounted yet, so it looks at a harness. Photo by the
-car's owner.*
+see [what is in the way](#a-trsvc-in-an-e60-what-is-in-the-way). The camera is not mounted
+yet, so it looks at a harness. Photo by the car's owner.*
 
 What works now: the car's own PDC, shown in that menu. It opens when the PDC
 switches on and closes when it switches off, as the car's own page does.
@@ -26,7 +26,8 @@ Brightness and contrast can be set. See "A camera" below.
 
 What does not work: **the buttons for guide lines and distances.** They are meant for
 BMW's own camera units, such as the `TRSVC`, which draw these lines themselves. With a
-`TRSVC` they do nothing either: an E60's CIC does not pass them on.
+`TRSVC` they do nothing either: an E60's CIC does not pass them on. That and what else
+such a unit misses in an E60 is listed [below](#a-trsvc-in-an-e60-what-is-in-the-way).
 
 Use it at your own risk, and only if you can bring a CIC back on your own: keep
 the flash backup the stick makes, and have a way to write it back.
@@ -121,15 +122,31 @@ no video or sync signal on FBAS input 1, 2 and 3, so they should tell which
 input the CIC listens to.
 
 Guide lines and obstacle boxes are drawn by BMW's camera unit, so another camera's
-picture comes without them. A `TRSVC` alone stays dark in an E60, by the first car's
-owner: something has to wake it. By its software that is probably the message `3AF`, which an
-E60's PDC does not send and this plugin does not either. There are retrofit boxes for it.
+picture comes without them. Nothing of the next section is about such a camera: a plain
+composite signal needs none of it.
 
-**In the first car the `TRSVC` shows its picture for about five seconds, then the window is
-black** until the menu has been closed for a while. That is not solved. A CIC with the
-gateway data of an E70 or E89 sends the camera unit a message, `38F`, that an E60's does
-not have, and the buttons for guide lines and distances need the same one. It may be what
-the unit waits for. A plain composite signal does not need it.
+### A `TRSVC` in an E60: what is in the way
+
+BMW's data have no `TRSVC` for these cars. In the first car it does give a picture with
+guide lines and an obstacle box, but it misses several things there. The reasons
+were read from the software of the unit, the CIC and the gateway, and **none of the
+ways out has been tried yet:**
+
+| What | Why | Way out |
+|---|---|---|
+| It stays dark. | It is probably woken by the message `3AF`. An E60's PDC does not send it, and this plugin does not either. | A retrofit box that sends it. |
+| **The picture goes black after a few seconds.** | The unit waits for an answer from the CIC, `38F`, and switches the picture off when none comes. A CIC with an E60's gateway data never sends it. | Code `HU_RESP_TIMEOUT_ACT` in the `TRSVC` to `00`: no answer needed. Or something on the K-CAN that sends `38F`. |
+| The buttons for guide lines and distances do nothing. | They go out as `38F` and `3AE`, and an E60's CIC sends neither. | None in this plugin. |
+| The unit cannot be reached through the OBD plug. | Its diagnosis address is `06`. The gateway (KGM) does not know it and drops the request. | An adapter on the K-CAN itself (100 kbit/s), or the unit on a bench. |
+| The guide lines may not fit the car. | BMW's data have camera positions and body measures for the E70, E71, E72 and E84 only. | None known. |
+
+`HU_RESP_TIMEOUT_ACT` is block `3009`, byte `38` (hex), in seconds. BMW's data only have
+`0C`, 12 seconds, so `00` has to be written as a raw value, for example with
+`NETTODAT.MAN` in NCS Expert. The first car's owner counts about five seconds, not
+twelve; why is not known.
+
+**Read the unit before you write to it,** keep its old coding, and make sure that it is
+the `TRSVC` that answers: in early cars without a KGM, `06` is the passenger's door.
 
 ## Status
 
