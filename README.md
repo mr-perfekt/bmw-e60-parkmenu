@@ -13,8 +13,9 @@ one car so far;** what is tested and what is not is listed under "Status".
 
 *Version 0.3 in the first car, with a camera on a `TRSVC`, BMW's camera unit of the E70.
 The guide lines and the yellow obstacle box are part of the camera unit's picture, the
-CIC does not draw them. The camera is not mounted yet, so it looks at a harness. Photo
-by the car's owner.*
+CIC does not draw them. With this unit the picture goes black after about five seconds,
+see "A camera". The camera is not mounted yet, so it looks at a harness. Photo by the
+car's owner.*
 
 What works now: the car's own PDC, shown in that menu. It opens when the PDC
 switches on and closes when it switches off, as the car's own page does.
@@ -24,8 +25,8 @@ camera on one of the CIC's composite inputs, in reverse or with the camera butto
 Brightness and contrast can be set. See "A camera" below.
 
 What does not work: **the buttons for guide lines and distances.** They are meant for
-BMW's own camera units, such as the `TRSVC`, which draw these lines themselves. The lines
-show with such a unit, but nobody has tried yet whether the buttons change them.
+BMW's own camera units, such as the `TRSVC`, which draw these lines themselves. With a
+`TRSVC` they do nothing either: an E60's CIC does not pass them on.
 
 Use it at your own risk, and only if you can bring a CIC back on your own: keep
 the flash backup the stick makes, and have a way to write it back.
@@ -124,6 +125,12 @@ picture comes without them. A `TRSVC` alone stays dark in an E60, by the first c
 owner: something has to wake it. By its software that is probably the message `3AF`, which an
 E60's PDC does not send and this plugin does not either. There are retrofit boxes for it.
 
+**In the first car the `TRSVC` shows its picture for about five seconds, then the window is
+black** until the menu has been closed for a while. That is not solved. A CIC with the
+gateway data of an E70 or E89 sends the camera unit a message, `38F`, that an E60's does
+not have, and the buttons for guide lines and distances need the same one. It may be what
+the unit waits for. A plain composite signal does not need it.
+
 ## Status
 
 **One car so far,** since 2026-12-28, not ours. Its owner reports:
@@ -137,7 +144,8 @@ E60's PDC does not send and this plugin does not either. There are retrofit boxe
 - 0.3, on 2026-12-30: the window comes up over CarPlay, and CarPlay is back when it
   closes.
 - 0.3, on 2026-12-31: a camera on a `TRSVC` shows in the window, with its guide lines and
-  an obstacle box, on the side where the PDC has it too.
+  an obstacle box, on the side where the PDC has it too. The picture lasts about five
+  seconds, then the window goes black. The three lower buttons do nothing.
 
 Everything else was only tried in an emulator that runs the CIC's own software:
 
