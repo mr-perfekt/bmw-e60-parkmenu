@@ -9,23 +9,23 @@ one car so far;** what is tested and what is not is listed under "Status".
 
 *The CIC's own software in an emulator, with this plugin. Not a photo of a car.*
 
-![The parking menu with a live video signal in a car](docs/camera-video-car.jpg)
+![The parking menu with a rear view camera in a car](docs/camera-car.jpg)
 
-*Version 0.3 in the first car, with a live video signal in the camera's window. **It
-is not a camera yet,** but a Raspberry Pi on the CIC's video input. The distances are
-the car's own PDC. Photo by the car's owner.*
+*Version 0.3 in the first car, with a camera on a `TRSVC`, BMW's camera unit of the E70.
+The guide lines and the yellow obstacle box are part of the camera unit's picture, the
+CIC does not draw them. The camera is not mounted yet, so it looks at a harness. Photo
+by the car's owner.*
 
 What works now: the car's own PDC, shown in that menu. It opens when the PDC
 switches on and closes when it switches off, as the car's own page does.
 
-New, and **seen in one car with a live video signal:** the menu opens a window for a
-rear view camera on one of the CIC's composite inputs, in reverse or with the camera
-button. Brightness and contrast can be set. See "A camera" below. A real camera has
-not been tried yet.
+New, and **seen in one car with a camera:** the menu opens a window for a rear view
+camera on one of the CIC's composite inputs, in reverse or with the camera button.
+Brightness and contrast can be set. See "A camera" below.
 
 What does not work: **the buttons for guide lines and distances.** They are meant for
-BMW's own camera units, such as the TRSVC, which draw these lines themselves. No such
-unit has been tried here.
+BMW's own camera units, such as the `TRSVC`, which draw these lines themselves. The lines
+show with such a unit, but nobody has tried yet whether the buttons change them.
 
 Use it at your own risk, and only if you can bring a CIC back on your own: keep
 the flash backup the stick makes, and have a way to write it back.
@@ -120,7 +120,9 @@ no video or sync signal on FBAS input 1, 2 and 3, so they should tell which
 input the CIC listens to.
 
 Guide lines and obstacle boxes are drawn by BMW's camera unit, so another camera's
-picture comes without them.
+picture comes without them. A `TRSVC` alone stays dark in an E60, by the first car's
+owner: something has to wake it. By its software that is probably the message `3AF`, which an
+E60's PDC does not send and this plugin does not either. There are retrofit boxes for it.
 
 ## Status
 
@@ -130,9 +132,12 @@ picture comes without them.
   right side, and the PDC beeps.
 - 0.3, on 2026-12-29: the camera's window opens with its button, and by itself in
   reverse, also when the PDC was on before. The video of a Raspberry Pi shows in it,
-  with the PDC beside it. No camera is connected yet. Brightness and contrast can be
-  set, and the CIC keeps them. Guide lines and distances do nothing, as described
-  above.
+  with the PDC beside it. Brightness and contrast can be set, and the CIC keeps them.
+  The buttons for guide lines and distances do nothing, as described above.
+- 0.3, on 2026-12-30: the window comes up over CarPlay, and CarPlay is back when it
+  closes.
+- 0.3, on 2026-12-31: a camera on a `TRSVC` shows in the window, with its guide lines and
+  an obstacle box, on the side where the PDC has it too.
 
 Everything else was only tried in an emulator that runs the CIC's own software:
 
@@ -147,7 +152,6 @@ Everything else was only tried in an emulator that runs the CIC's own software:
   Reversing brings a menu back that was left with MENU.
 - Brightness and contrast go to the CIC's own video unit.
 - With no camera coded nothing of it happens, and the camera button does nothing.
-- Not tried: a real camera, and CarPlay on the screen while the PDC is on.
 
 Before it touches HmiMain, the plugin compares the code it uses with what it
 knows; if one byte differs, it does nothing. If HmiMain ends soon after the
